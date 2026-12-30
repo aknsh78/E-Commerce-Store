@@ -60,3 +60,50 @@ nav a {
   border-radius: 8px;
   width: 160px;
 }
+.products {
+  padding: 30px;
+}
+
+.products h1 {
+  text-align: center;
+}
+
+.product-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 25px;
+}
+
+.product-card {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+}
+
+.product-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+}
+
+.product-card h3 {
+  font-size: 16px;
+}
+
+.product-card p {
+  color: #666;
+}
+
+.product-card button {
+  background-color: #4f46e5;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.product-card:hover {
+  box-shadow: 0 4px 15px #ddd;
+}
