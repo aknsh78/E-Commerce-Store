@@ -1,6 +1,10 @@
 import { Link } from "react-router-dom";
+import { useContext } from "react";
+import { CartContext } from "../context/CartContext";
 
 function ProductCard({ product }) {
+  const { addToCart } = useContext(CartContext);
+
   return (
     <div className="product-card">
       <img src={product.thumbnail} alt={product.title} />
@@ -14,7 +18,12 @@ function ProductCard({ product }) {
         View Details
       </Link>
 
-      <button>Add to Cart</button>
+      <button
+        onClick={() => addToCart(product)}
+        disabled={product.stock === 0}
+      >
+        Add to Cart
+      </button>
     </div>
   );
 }

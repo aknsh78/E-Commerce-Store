@@ -1,8 +1,10 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
+import { CartContext } from "../context/CartContext";
 import { useParams, Link } from "react-router-dom";
 import axios from "axios";
 
 function ProductDetails() {
+  const { addToCart } = useContext(CartContext);
   const { id } = useParams();
   const [product, setProduct] = useState(null);
   const [error, setError] = useState("");
@@ -34,7 +36,10 @@ function ProductDetails() {
           {product.stock > 0 ? "In Stock" : "Out of Stock"}
         </p>
 
-        <button disabled={product.stock === 0}>
+        <button
+          onClick={() => addToCart(product)}
+          disabled={product.stock === 0}
+        >
           Add to Cart
         </button>
 
